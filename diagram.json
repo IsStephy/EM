@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "author": "Stefan Istrati",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard", "id": "bb1", "top": -175.8, "left": -131.6, "attrs": {} },
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 39, "left": -48.6, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -24.55,
+      "left": 27.4,
+      "rotate": 180,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -65.6,
+      "left": 71.4,
+      "rotate": 180,
+      "attrs": { "color": "red" }
+    }
+  ],
+  "connections": [
+    [ "uno:13", "bb1:15b.i", "green", [ "v-38.4", "h-57.2", "v-38.4" ] ],
+    [ "uno:GND.1", "bb1:22b.j", "black", [ "v-28.8", "h29.1" ] ],
+    [ "led1:A", "bb1:21b.f", "", [ "$bb" ] ],
+    [ "led1:C", "bb1:22b.f", "", [ "$bb" ] ],
+    [ "r1:1", "bb1:21b.j", "", [ "$bb" ] ],
+    [ "r1:2", "bb1:15b.j", "", [ "$bb" ] ]
+  ],
+  "dependencies": {}
+}
