@@ -1,19 +1,19 @@
 #include "Led.h"
+#include <Arduino.h>
 // Constructor: saves the pin number for the LED
-Led::Led(uint8_t pinNumber) {
-    pin = pinNumber;
+Led::Led(int pin) {
+    _pin = pin;
 }
 // Initializes the LED pin
 // Sets the pin as OUTPUT and turns the LED OFF by default
 void Led::Init() {
-    pinMode(pin, OUTPUT);
-    digitalWrite(pin, LOW);
+    pinMode(_pin, OUTPUT);
 }
 // Turns the LED ON
 void Led::On() {
-    digitalWrite(pin, HIGH);
+    digitalWrite(_pin, HIGH);
 }
 // Turns the LED OFF
 void Led::Off() {
-    digitalWrite(pin, LOW);
+    digitalWrite(_pin, LOW);
 }

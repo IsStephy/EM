@@ -1,18 +1,23 @@
 #ifndef LED_H
 #define LED_H
-#include <Arduino.h>
-// Class that represents a single LED connected to a digital pin
+
+// Led class: controls an LED connected to a digital pin
 class Led {
-private:
-    uint8_t pin;   // Stores the Arduino pin number where the LED is connected
 public:
-    // Constructor: receives the pin number and stores it
-    Led(uint8_t pinNumber);
+    // Constructor: initializes the Led object with a pin number
+    Led(int pin);
+    
     // Initializes the LED pin as OUTPUT
     void Init();
-    // Turns the LED ON (sets pin HIGH)
+    
+    // Turns the LED ON
     void On();
-    // Turns the LED OFF (sets pin LOW)
+    
+    // Turns the LED OFF
     void Off();
+    
+private:
+    int _pin;  // Stores the pin number where the LED is connected
 };
+
 #endif
